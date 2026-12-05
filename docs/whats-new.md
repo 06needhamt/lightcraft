@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Light L16 raw files
+- LightCraft opens the `.lri` raw files of the Light L16. It develops one of the camera's 28 mm modules with the
+  file's own colour and vignetting calibration; it doesn't combine the camera's modules into one picture.
+
 ### A clearer selection in the filmstrip
 - A selected thumbnail in the filmstrip now has a ring set a little apart from the picture, in place of the grey
   cell behind it. The active photo's ring is the heavier one. The grid, Compare and Survey are unchanged.

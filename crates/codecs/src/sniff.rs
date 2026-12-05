@@ -98,7 +98,7 @@ pub fn sniff(b: &[u8]) -> Option<Format> {
     if b.get(..6).and_then(craft_sniff::identify) == Some(craft_sniff::Kind::Psd) {
         return Some(Format::Psd);
     }
-    if b.starts_with(b"FUJIFILMCCD-RAW") || b.starts_with(b"\0MRM") || b.starts_with(b"FOVb") {
+    if b.starts_with(b"FUJIFILMCCD-RAW") || b.starts_with(b"\0MRM") || b.starts_with(b"FOVb") || b.starts_with(b"LELR") {
         return Some(Format::RawOther);
     }
     if b.len() >= 14 && &b[0..2] == b"II" && &b[6..14] == b"HEAPCCDR" {
@@ -460,7 +460,7 @@ mod tests {
 
         assert_eq!(sniff(b"II\0\0\0\0HEAPCCD"), None);
         assert_eq!(sniff(b"II\0\0\0\0HEAPCCDR"), Some(Format::RawOther));
-        for raw_magic in [b"FUJIFILMCCD-RAW".as_slice(), b"\0MRM", b"FOVb"] {
+        for raw_magic in [b"FUJIFILMCCD-RAW".as_slice(), b"\0MRM", b"FOVb", b"LELR"] {
             assert_eq!(sniff(raw_magic), Some(Format::RawOther));
         }
         for raw_tiff in [b"IIRO".as_slice(), b"IIRS", b"MMOR", b"IIU\0"] {
