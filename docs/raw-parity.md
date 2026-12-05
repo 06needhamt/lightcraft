@@ -175,6 +175,7 @@ checked (the per-model CC0 sweeps of October 2026).
 | MRW | 12-bit packed, MSB first, or 12-bit in big-endian 16-bit words; RGGB and GBRG | ✅ | 4 CC0 corpus files (DiMAGE 7Hi, A1, A200, Dynax 7D) plus DiMAGE 7 and A2 checked against their previews; `vendor/mrw.rs` |
 | IIQ, MOS, KDC, X3F | all | ⬜ | preview; an uncompressed MOS, whose IFD0 is the mosaic itself with no Make tag, is recognised by Leaf's data block `0x8606` (#1275) |
 | MEF | uncompressed 12-bit (Mamiya ZD) | ✅ | 1 CC0 corpus file; crop and WB from its uncompressed RGB preview (no JPEG, no WB tag); `vendor/mef.rs` |
+| LRI | Light L16, 10-bit packed modules | 🟡 | not in Adobe's list (beyond Lightroom; counts unchanged); 1 CC0 corpus file; the lowest-numbered colour module with the file's levels, A / D65 matrices, as-shot white balance and vignetting grid; the modules are not fused, and the exposure time and focal length aren't read (craft-raw's `lri`) |
 | DCR, MFW, DXO, GPR, TIFF raws | all | ⬜ | not imported |
 
 ### Compressed ORF: support withdrawn
@@ -297,6 +298,7 @@ Beyond decoding:
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-05 | minor | Light LRI (L16) decodes one camera module with its in-file colour and vignetting calibration (craft-raw's `lri`, 1 CC0 file); not an Adobe-listed model, counts unchanged |
 | 2026-11-07 | patch | Camera look: a lens database's vignetting reaches the per-file fit only in the share the camera JPEG shows (`LOOK_VERSION` 26), so raws whose JPEG shows little or none of it (mostly Sony) no longer render too dark, with skewed colour, with lensfun profiles. |
 | 2026-11-07 | correction | Compressed ORF sensor support withdrawn pending provenance review; embedded preview fallback remains. Coverage regenerated without the removed decoder: 557 verified, 665 unverified, 187 preview-only, 37 unsupported; 94% use-weighted coverage. |
 | 2026-11-04 | minor | Compressed ORF support was introduced in #3775; subsequently withdrawn pending provenance review. Earlier clean-room and verification claims are withdrawn; compressed files use embedded previews when available. See [ORF status](orf-compression.md). |

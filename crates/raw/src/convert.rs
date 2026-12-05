@@ -1,8 +1,8 @@
-//! The makers `craft-raw` decodes (DNG, Hasselblad, CRW, CR2, NEF / NRW, PEF, SRW, MRW, ERF, MEF, Kodak DCS), mapped
+//! The makers `craft-raw` decodes (DNG, Hasselblad, CRW, CR2, NEF / NRW, PEF, SRW, MRW, ERF, MEF, LRI, Kodak DCS), mapped
 //! onto this crate's [`RawImage`]: the colour tags into LightCraft's colour types, and what the format layer leaves
 //! to the developer added here:
 //!
-//! - [`Metadata`] from the file's Exif (a CRW, which has none, from its own records), with the developed size;
+//! - [`Metadata`] from the file's Exif (a CRW or a Light LRI, which have none, from their own records), with the developed size;
 //! - DNG and Hasselblad samples stuck below the stated white level raised to it ([`RawImage::lift_clipped_samples`]);
 //! - Epson ERF and Mamiya MEF, which record no white balance, get one estimated from their preview
 //!   ([`crate::wb_estimate`]); their header probe decodes the samples for it, as before;
@@ -64,10 +64,10 @@ fn finish(img: &mut RawImage) {
     }
 }
 
-/// The file's Exif as [`Metadata`], with `size` (the developed size) as its width and height. A CRW has no Exif:
-/// its make, model and capture time come from its own records.
+/// The file's Exif as [`Metadata`], with `size` (the developed size) as its width and height. A CRW and a Light LRI
+/// have no Exif: their make, model and capture time come from their own records.
 fn metadata(bytes: &[u8], format: RawFormat, camera: &craft_raw::Camera, size: (usize, usize)) -> Metadata {
-    let mut m = if format == RawFormat::Crw {
+    let mut m = if matches!(format, RawFormat::Crw | RawFormat::Lri) {
         Metadata {
             make: camera.make.clone(),
             model: camera.model.clone(),

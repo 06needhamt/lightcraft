@@ -9,6 +9,10 @@
 
 ## Unreleased
 
+### Light L16 raw files
+- LightCraft opens the `.lri` raw files of the Light L16. It develops one of the camera's 28 mm modules with the
+  file's own colour and vignetting calibration; it doesn't combine the camera's modules into one picture.
+
 ### Skip the update check at startup
 - In Stable, turn off **Check for updates at start** under Settings ▸ General ▸ Startup. Use
   `--no-update-check` to skip it for one launch. **Help ▸ Check for Updates…** still checks on request.
