@@ -291,11 +291,10 @@ fn ifd0_without_dimensions_but_with_a_jpeg_is_a_preview_container() {
     assert_eq!(probe(&g), None);
 }
 
-/// A GoPro GPR (a DNG with VC-5 coded raw data, Compression 9) is refused by the full decode with
-/// a reason that names the format, whatever its tile bytes hold; the header probe still
-/// describes it (so it imports).
+/// A GoPro GPR (a DNG with VC-5 coded raw data, Compression 9) whose tile isn't a VC-5 stream fails with a reason
+/// that names the format; the header probe still describes it (so it imports). craft-raw tests the decoding.
 #[test]
-fn gopro_vc5_dng_is_unsupported_with_a_clear_reason() {
+fn damaged_gopro_vc5_dng_fails_with_a_clear_reason() {
     let mut ifd = IfdBuilder::new();
     ifd.set(t::NEW_SUBFILE_TYPE, Value::Long(vec![0]));
     ifd.set(t::IMAGE_WIDTH, Value::Long(vec![32]));
@@ -310,9 +309,8 @@ fn gopro_vc5_dng_is_unsupported_with_a_clear_reason() {
     ifd.set_image(ImageData::Tiles { tile_width: 32, tile_height: 16, tiles: vec![vec![0x5au8; 400]] });
     let bytes = write(&[ifd]);
     assert_eq!(probe(&bytes), Some(RawFormat::Dng));
-    let want = "DNG compression 9 (GoPro VC-5) is not decoded yet";
-    let Err(RawError::Unsupported(why)) = decode(&bytes) else { panic!("expected Unsupported from decode") };
-    assert_eq!(why, want);
+    let Err(RawError::Corrupt(why)) = decode(&bytes) else { panic!("expected Corrupt from decode") };
+    assert!(why.contains("VC-5"), "{why}");
     let info = probe_info(&bytes).expect("header probe describes the file");
     assert_eq!((info.width, info.height), (32, 16));
 }
