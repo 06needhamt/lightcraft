@@ -205,6 +205,7 @@ Ranked toward beta; detail in [docs/roadmap.md](docs/roadmap.md), gaps in [docs/
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-22 | minor | GoPro GPR (VC-5) decodes and `.gpr` is imported (craft-raw's `vc5.rs`, storytold/craft-libs#2288, ported from GoPro's Apache-2.0 / MIT GPR SDK): 562 models verified, 28 unsupported (was 557 and 37); headline numbers unchanged |
 | 2026-11-08 | patch | Catalog loader refuses an unknown layout (unrecognized `catalog.snap` key or a `segments/` folder) before any write, #3962; headline numbers unchanged |
 | 2026-11-15 | minor | Lens Blur with AI subject focus and per-mask bokeh; survey tiles fit the photos' shapes and glide to their new places; direct import of Lightroom backup zips (#2592); legacy shutter repair in virtual copies; the opened-library folder-safety fix; v0.21.0 and v0.21.1 released; craft-libs cutover for TIFF/JPEG/JXL/GIF/PSD/HEIF/raw, metadata and gain maps, plus a security-hardening batch; headline numbers not re-measured |
 | 2026-11-03 | minor | New Sky selections prefer SAM 3 and use legacy detection when it is not installed, including mask components; existing edits keep their rendering. AI gap remains open; headline numbers unchanged |
